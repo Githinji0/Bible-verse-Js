@@ -1,6 +1,7 @@
 /* eslint-disable no-unused-vars */
 import { useState } from "react";
-import getBibleVerse from "./api/api";
+import {getBibleVerse} from "./api/api";
+import {generateRandomVerse} from "./api/api";
 
 function App() {
   const [book, setBook] = useState("");
@@ -9,6 +10,7 @@ function App() {
   const [bibleData, setBibleData] = useState(null);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [randomVerseData, setRandomVerseData] = useState([]);
 
   const handleSearchVerse = async () => {
     try {
@@ -28,6 +30,16 @@ function App() {
       setLoading(false);
     }
   };
+
+  const handleGenerateRandomVerse = async () => {
+    try{
+      const data = await generateRandomVerse()
+      console.log(data)
+      setRandomVerseData(data)
+    }catch(err){
+      console.log(err)
+    }
+  }
 
   return (
     <div className="box">
@@ -49,6 +61,15 @@ function App() {
           onChange={(e) => setVerse(e.target.value)}
         />
         <button onClick={handleSearchVerse}>Get Verse</button>
+      </div>
+      <div className="btn-bx">
+        <button onClick={()=>handleGenerateRandomVerse()}>Random</button>
+      </div>
+      <div className="box2">
+        {
+          
+        }
+
       </div>
 
       {loading && <p>Loading...</p>}
